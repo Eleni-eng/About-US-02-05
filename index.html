@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>About | Eleni & Antonis — Core Partnership</title>
+  <!-- Google Fonts: minimal sans + refined serif for understated luxury -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Page background is completely white — no card, no container box */
+    body {
+      background: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      color: #1c2a29;
+      line-height: 1.4;
+    }
+
+    /* Main content wrapper: just a max-width container, no background, no border-radius, no shadow.
+       It feels like a natural part of the white page. */
+    .about-fluid {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      position: relative;
+    }
+
+    /* Two-column layout: left narrative / right dual photos side by side */
+    .two-col-seamless {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: flex-start;
+    }
+
+    /* LEFT column: story content — completely plain, no cards */
+    .left-story {
+      flex: 1.2;
+      min-width: 260px;
+    }
+
+    /* RIGHT column: side-by-side photos */
+    .right-side-photos {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    /* Photo row: one next to the other */
+    .photos-row {
+      display: flex;
+      flex-direction: row;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+    }
+
+    /* Each person block — absolutely no backgrounds, no borders, no shadows, just content */
+    .person-block {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    /* Photo circle — minimal, elegant, no background card */
+    .portrait-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 0 1rem 0;
+      box-shadow: none;
+      border: none;
+      background: transparent;
+    }
+
+    .portrait-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Typography for names, quotes — no backgrounds */
+    .person-name {
+      font-size: 1.8rem;
+      font-weight: 500;
+      font-family: 'Cormorant Garamond', serif;
+      color: #1c2a29;
+      letter-spacing: -0.3px;
+      margin: 0 0 0.3rem 0;
+      line-height: 1.2;
+    }
+
+    .person-quote {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #4a6764;
+      font-weight: 400;
+      margin: 0.5rem 0 0.9rem 0;
+      font-style: normal;
+      max-width: 220px;
+    }
+
+    .social-inline {
+      display: flex;
+      gap: 1rem;
+      margin: 0.6rem 0 0.5rem 0;
+    }
+
+    .social-inline a {
+      color: #7a9390;
+      font-size: 1rem;
+      transition: color 0.2s;
+      text-decoration: none;
+    }
+
+    .social-inline a:hover {
+      color: #5e807f;
+    }
+
+    .request-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: #5e807f;
+      border-bottom: 1px solid rgba(94,128,127,0.35);
+      padding-bottom: 2px;
+      margin-top: 0.3rem;
+      transition: all 0.2s;
+    }
+
+    .request-call i {
+      font-size: 0.7rem;
+      transition: transform 0.2s;
+    }
+
+    .request-call:hover {
+      color: #2f5e5b;
+      gap: 10px;
+      border-bottom-color: #5e807f;
+    }
+
+    /* Left side typography — completely seamless, no boxes, no borders, no backgrounds */
+    .main-headline {
+      font-size: 3rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #1c2a29;
+      font-family: 'Cormorant Garamond', serif;
+      margin-bottom: 1.2rem;
+    }
+
+    .main-headline span {
+      color: #5e807f;
+      font-weight: 600;
+    }
+
+    .description-text {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: #3b5552;
+      margin-bottom: 1.2rem;
+      max-width: 90%;
+    }
+
+    /* shift: clean, no border, no background, no padding */
+    .shift-clean {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #2e4542;
+      margin: 1rem 0 1.4rem 0;
+    }
+
+    .shift-clean strong {
+      color: #1f3835;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .mission-section {
+      margin-top: 1.2rem;
+    }
+
+    .mission-label-light {
+      font-weight: 600;
+      color: #5e807f;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 0.6rem;
+    }
+
+    /* MISSION STATEMENT — BOLDER & MORE PROMINENT */
+    .mission-statement {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #1a2f2c;
+      max-width: 90%;
+      letter-spacing: -0.2px;
+    }
+
+    .minimal-separator {
+      width: 48px;
+      height: 2px;
+      background: #5e807f;
+      opacity: 0.25;
+      margin: 1.8rem 0 0 0;
+    }
+
+    /* Pencil touches (brushstrokes) integrated as abstract background elements, but no card */
+    .bg-accent-1 {
+      position: absolute;
+      top: 10%;
+      right: 2%;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(94,128,127,0.04) 0%, rgba(94,128,127,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-accent-2 {
+      position: absolute;
+      bottom: 5%;
+      left: -1%;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(ellipse, rgba(94,128,127,0.03) 0%, rgba(94,128,127,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .brush-line-subtle {
+      position: absolute;
+      left: 0;
+      top: 30%;
+      width: 80px;
+      height: 1.5px;
+      background: linear-gradient(90deg, #5e807f, rgba(94,128,127,0.1), transparent);
+      pointer-events: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .about-fluid {
+        padding: 2.5rem 1.8rem;
+      }
+      .two-col-seamless {
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .main-headline {
+        font-size: 2.5rem;
+      }
+      .photos-row {
+        gap: 2rem;
+      }
+      .mission-statement {
+        font-size: 1.1rem;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .about-fluid {
+        padding: 2rem 1.2rem;
+      }
+      .portrait-circle {
+        width: 100px;
+        height: 100px;
+      }
+      .person-name {
+        font-size: 1.5rem;
+      }
+      .main-headline {
+        font-size: 2rem;
+      }
+      .description-text, .mission-statement {
+        max-width: 100%;
+      }
+      .photos-row {
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .person-quote {
+        max-width: 100%;
+      }
+      .mission-statement {
+        font-size: 1rem;
+        font-weight: 700;
+      }
+    }
+
+    /* remove any extra containers, no borders, no box shadows */
+    img {
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+<div class="about-fluid">
+  <!-- abstract artistic brushstrokes (pινελιές) integrated into white page — no boxes -->
+  <div class="bg-accent-1"></div>
+  <div class="bg-accent-2"></div>
+  <div class="brush-line-subtle"></div>
+
+  <div class="two-col-seamless">
+    <!-- LEFT SIDE: narrative — no box/grey background, pure text on white -->
+    <div class="left-story">
+      <div class="main-headline">
+        Two Decades. <span>One Shared Foundation.</span>
+      </div>
+      <div class="description-text">
+        For two decades, we sat at the table where the hardest decisions in corporate finance and operations get made — and delivered.
+      </div>
+      
+      <!-- Shift section: completely clean, no border, no background, no box -->
+      <div class="shift-clean">
+        <strong>The Shift</strong>
+        Great strategies weren't failing because of bad planning — they were failing because of the leader behind them. So we started coaching — bridging corporate experience with the leader behind the decision.
+      </div>
+      
+      <div class="mission-section">
+        <div class="mission-label-light">Our Mission</div>
+        <!-- MISSION TEXT: BOLDER (font-weight: 700) and slightly larger (1.2rem) -->
+        <div class="mission-statement">
+          To help executives and businesses scale their impact without scaling their stress. We bring the systems, the strategy, and the self-awareness to get you there — sustainably.
+        </div>
+      </div>
+      <div class="minimal-separator"></div>
+    </div>
+
+    <!-- RIGHT SIDE: Photos next to each other, no cards, no backgrounds -->
+    <div class="right-side-photos">
+      <div class="photos-row">
+        <!-- Eleni Block -->
+        <div class="person-block">
+          <div class="portrait-circle">
+            <!-- actual photo of a woman: refined executive (Unsplash) -->
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop" 
+                 alt="Eleni - executive coach, portrait of a woman" 
+                 onerror="this.onerror=null; this.src='https://randomuser.me/api/portraits/women/68.jpg';">
+          </div>
+          <div class="person-name">Eleni</div>
+          <div class="person-quote">“Success means nothing if you're not present enough to enjoy it”</div>
+          <div class="social-inline">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+          <a href="#" class="request-call">Request a Call <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Antonis Block -->
+        <div class="person-block">
+          <div class="portrait-circle">
+            <!-- actual photo of a man: confident leader (Unsplash) -->
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop" 
+                 alt="Antonis - leadership strategist, portrait of a man" 
+                 onerror="this.onerror=null; this.src='https://randomuser.me/api/portraits/men/32.jpg';">
+          </div>
+          <div class="person-name">Antonis</div>
+          <div class="person-quote">“Growth isn't just about systems — it is always about people”</div>
+          <div class="social-inline">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+          <a href="#" class="request-call">Request a Call <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
